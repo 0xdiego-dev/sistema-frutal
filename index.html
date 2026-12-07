@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Frutal Classic OS Edition</title>
+    <link rel="stylesheet" href="frontend/css/styles.css">
+</head>
+<body>
+    <div id="loginSection" class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">Sistema Frutal - Inicio de sesión</div>
+            <div class="title-bar-controls">
+                <button type="button" aria-label="Cerrar" class="retro-close">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="welcome-banner">
+                <span class="welcome-icon" aria-hidden="true">🍎</span>
+                <span>¡Bienvenido! Inicie sesión para preparar su ensalada de frutas.</span>
+            </div>
+            <form id="loginForm">
+                <div class="field-row">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" required autocomplete="username">
+                </div>
+                <div class="field-row">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" required autocomplete="current-password">
+                </div>
+                <div class="button-row">
+                    <button type="submit" class="retro-button primary">Aceptar</button>
+                </div>
+            </form>
+            <div id="loginMsg" class="status-box hidden" role="status"></div>
+        </div>
+    </div>
+
+    <div id="crudSection" class="window window-large hidden">
+        <div class="title-bar">
+            <div class="title-bar-text">Ensaladas y Vitaminas - Sistema Frutal</div>
+            <div class="title-bar-controls">
+                <button type="button" aria-label="Cerrar sesión" class="retro-close" id="btnLogout">X</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="retro-toolbar">
+                <span id="contadorTexto">Seleccione exactamente 4 frutas (0/4)</span>
+            </div>
+            <fieldset class="retro-groupbox">
+                <legend>Catálogo de frutas</legend>
+                <div id="catalogoGrid" class="catalogo-grid"></div>
+            </fieldset>
+            <fieldset class="retro-groupbox selected-group">
+                <legend>Frutas de la ensalada</legend>
+                <ul id="listaSeleccionadas" class="retro-list"></ul>
+            </fieldset>
+            <div id="crudMsg" class="status-box hidden" role="status"></div>
+        </div>
+    </div>
+
+    <div id="modalConsumo" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="window modal-window">
+            <div class="title-bar">
+                <div id="modalTitle" class="title-bar-text">Resumen nutricional de la ensalada</div>
+                <div class="title-bar-controls">
+                    <button type="button" aria-label="Cerrar resumen" class="retro-close close-modal">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="summary-intro">
+                    <span class="summary-icon" aria-hidden="true">🍓</span>
+                    <span>¡Tu ensalada está completa! Este es su aporte aproximado:</span>
+                </div>
+                <div id="modalBody"></div>
+                <div class="button-row">
+                    <button type="button" id="btnCerrarModal" class="retro-button primary">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="frontend/js/app.js"></script>
+</body>
+</html>
